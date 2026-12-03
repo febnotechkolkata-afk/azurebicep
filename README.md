@@ -13,7 +13,8 @@ output           Values returned to your terminal after deployment finishes.    
 
 ### Anatomy of a resource Block
 The most important part of Bicep is the resource declaration. It always follows this exact pattern:
-bicep
+bicep:
+```
 resource <symbolicName> '<resourceType>@<apiVersion>' = {
   name: '<actualAzureResourceName>'
   location: '<azureRegion>'
@@ -21,6 +22,8 @@ resource <symbolicName> '<resourceType>@<apiVersion>' = {
     // Configuration settings specific to that Azure service
   }
 }
+
+```
 
     • Symbolic Name: A nickname used only inside your Bicep file so other resources can reference it (e.g., myStorage).
     • Resource Type & API Version: Tells Azure what service to build (VS Code's autocomplete fills this in for you automatically as you type).
