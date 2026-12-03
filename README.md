@@ -2,12 +2,14 @@
 
 ##  Understand the 5 Core Building Blocks
 Every Bicep file is made up of a few standard sections. You do not need to use all of them in every file, and you can put them in any order.
+```
 Keyword                                      Purpose                                                                      Example
 param             Inputs passed into the template at deployment time (makes your code reusable).      param location string = 'centralindia'
 var               Reusable internal values or expressions calculated inside the file.                 var storageName = 'st${uniqueString(resourceGroup().id)}'
 resource          The actual Azure service you want to create or update.                              resource stg 'Microsoft.Storage/storageAccounts@2023-05-01' = {                                                                                                       ... }
 module           A pointer to another .bicep file to keep large projects organized.                   module network './network.bicep' = { ... }
 output           Values returned to your terminal after deployment finishes.                          output storageId string = stg.id
+```
 
 ### Anatomy of a resource Block
 The most important part of Bicep is the resource declaration. It always follows this exact pattern:
