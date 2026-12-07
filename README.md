@@ -74,3 +74,13 @@ az deployment group create \
 ## To convert an Azure Resource Manager (ARM) JSON template into a Bicep file, run the
 az bicep decompile --file mainTemplate.json --outfile deploy.bicep  
 az bicep decompile-params --file parameters.json --bicep-file template.bicep    
+
+```
+az deployment sub create \
+  --subscription "<your-student-subscription-id>" \
+  --location <azure-region> \
+  --template-file <your-file.bicep> \
+  --parameters <your-params-file.json-or-bicepparam>
+
+
+```
